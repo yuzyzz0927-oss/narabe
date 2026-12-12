@@ -8,6 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ならべじかん">
 <meta name="theme-color" content="#fdf1ea">
+<meta http-equiv="Cache-Control" content="no-cache">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
@@ -517,7 +518,7 @@ const valid=(x,y)=>/[A-Z]/.test(cellAt(S,x,y)||'');
 const themeOf=id=>THEMES.find(t=>t.id===id);
 const unlocked=s=>s.lv===0||!!prog[STAGES.find(q=>q.theme===s.theme&&q.lv===s.lv-1).id];
 
-function show(id){document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===id));window.scrollTo(0,0)}
+function show(id){if(pendingUpdate&&id!=='game'){goNewest();return}document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===id));window.scrollTo(0,0)}
 function coinsUI(){document.querySelectorAll('.coins').forEach(e=>e.textContent=coins.toLocaleString())}
 
 /* ---------- title / select ---------- */
@@ -835,6 +836,17 @@ for(const ev of['touchstart','touchmove'])stage.addEventListener(ev,e=>{if(e.can
 document.addEventListener('touchmove',e=>{if(drag&&e.cancelable)e.preventDefault()},{passive:false});
 document.addEventListener('gesturestart',e=>e.preventDefault());
 sndUI();renderTitle();
+/* ---------- always run the newest version ---------- */
+const BUILD='20261212075616';let pendingUpdate=false;
+function goNewest(){location.replace(location.pathname+'?v='+Date.now())}
+async function checkUpdate(){
+ try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
+  if(j.build&&j.build!==BUILD){if($('#game').classList.contains('on')){pendingUpdate=true;toast('新しい版があるよ。ステージを出ると更新されます')}else goNewest()}}catch(e){}
+}
+checkUpdate();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
+window.addEventListener('pageshow',e=>{if(e.persisted)checkUpdate()});
+
 
 /* opening logo */
 const intro=$('#intro'),iv=$('#introV');let introDone=false;
