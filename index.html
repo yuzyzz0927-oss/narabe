@@ -73,6 +73,13 @@ h1{font-size:16px;line-height:1.1;margin:0;font-weight:900;white-space:nowrap;fl
 #endbar button{pointer-events:auto;min-height:72px;padding:0 26px;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 #nextBig{background:var(--acc);color:#fff;font-size:26px!important;flex:0 1 320px;width:70%}
 #baB{display:none}
+#intro{position:fixed;inset:0;background:#000;z-index:100;display:flex;align-items:center;justify-content:center;transition:opacity .5s}
+#intro video{width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .2s}
+#intro.play video{opacity:1}
+#intro p{position:absolute;bottom:22%;left:0;right:0;text-align:center;color:#bbb;font-size:15px;letter-spacing:.1em;animation:blink2 1.4s ease-in-out infinite alternate}
+#intro.play p{display:none}
+#intro.out{opacity:0;pointer-events:none}
+@keyframes blink2{to{opacity:.3}}
 #toast{position:fixed;left:50%;top:56px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:50;font-size:14px;white-space:nowrap}
 #toast.on{opacity:1}
 .ov{position:fixed;inset:0;background:rgba(30,22,15,.45);display:none;align-items:center;justify-content:center;padding:12px;z-index:40}
@@ -116,6 +123,7 @@ textarea{width:100%;min-height:120px;font-size:16px;line-height:1.5;font-family:
 </div>
 <div id="endbar"><button id="baB">押して 片付け前</button><button id="nextBig">次！</button></div>
 <div id="toast"></div>
+<div id="intro"><video id="introV" src="intro.mp4" playsinline webkit-playsinline preload="auto"></video><p>タップしてはじめる</p></div>
 
 <div class="ov" id="menu"><div class="card">
   <h2>ならべびより</h2>
@@ -600,6 +608,13 @@ document.addEventListener('touchmove',e=>{if(drag&&e.cancelable)e.preventDefault
 document.addEventListener('gesturestart',e=>e.preventDefault());
 startLevel(stKey==='all'?ORDER[0]:stKey);
 renderMenu();$('#menu').classList.add('on');
+
+/* opening logo: first tap plays it with sound, tap again to skip */
+const intro=$('#intro'),iv=$('#introV');let introDone=false;
+const endIntro=()=>{if(introDone)return;introDone=true;intro.classList.add('out');try{iv.pause()}catch(e){}setTimeout(()=>intro.remove(),600)};
+intro.addEventListener('click',()=>{audio();if(intro.classList.contains('play')){endIntro();return}intro.classList.add('play');const p=iv.play();if(p&&p.catch)p.catch(endIntro)});
+iv.addEventListener('ended',()=>setTimeout(endIntro,200));
+iv.addEventListener('error',endIntro);
 }
 </script>
 </body>
