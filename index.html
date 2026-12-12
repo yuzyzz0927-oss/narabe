@@ -162,6 +162,26 @@ button:disabled{opacity:.45}
 .card h2{font-size:28px;line-height:1.1;margin:4px 0 6px;font-weight:900;color:#e45a7f}
 .card p{margin:0 0 10px;color:var(--soft);font-weight:700}
 #clear .face{width:96px;height:96px;margin:0 auto}
+.order .face{position:relative}
+.face.hop{animation:hop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{30%{transform:translateY(-9px) scale(1.06) rotate(-4deg)}60%{transform:translateY(0) scale(.97)}}
+.face.joy{animation:joy .8s ease-in-out infinite}
+@keyframes joy{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+.heart{position:fixed;z-index:70;pointer-events:none;color:#ff7fa3;font-size:18px;text-shadow:0 0 4px #fff;animation:heart 1.3s ease-out forwards}
+@keyframes heart{0%{transform:translate(0,0) scale(.3);opacity:0}20%{opacity:1;transform:translate(0,-10px) scale(1.1)}100%{transform:translate(var(--hx),-60px) scale(.9);opacity:0}}
+.ba{display:none;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;margin:4px 0 8px}
+.ba.on{display:grid}
+.ba figure{margin:0;background:#fbf3ec;border-radius:14px;padding:4px}
+.ba figcaption{font-size:11px;font-weight:900;color:var(--soft)}
+.ba svg{display:block;width:100%;height:auto}
+.ba i{font-style:normal;font-size:20px;color:#e45a7f;font-weight:900}
+#admBar{display:none;position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);gap:8px;z-index:50;width:min(92vw,440px)}
+#game.admire #admBar{display:flex}
+#admBar button{flex:1;min-height:52px}
+#game.admire .ctrl,#game.admire #doneB,#game.admire #tray,#game.admire #chips,#game.admire #rules{display:none!important}
+#baStamp{position:absolute;right:6px;top:-4px;z-index:9004;pointer-events:none;font-weight:900;font-size:15px;letter-spacing:.08em;color:#fff;background:#8d7bd6;border-radius:999px;padding:2px 12px;display:none;transform:rotate(6deg)}
+#baStamp.after{background:#e45a7f}
+#game.admire.tidy #baStamp{display:block}
 .bubble{background:#fff3f6;border-radius:16px;padding:8px 12px;margin:6px 0 10px;font-weight:700;color:var(--ink)}
 .stars{display:flex;justify-content:center;gap:6px;margin:6px 0}
 .stars svg{width:54px;height:54px}
@@ -222,6 +242,7 @@ textarea{width:100%;min-height:120px;font-size:16px;line-height:1.5;font-family:
       <div id="tray"><span id="trayL">おかず置き場</span><span id="trayArr">よこにスライド ›</span><div id="trayIn"></div></div>
       <div id="ghost"></div>
       <div id="sweep"><i></i></div>
+      <div id="baStamp">AFTER</div>
     </div>
   </div>
   <div class="ctrl">
@@ -231,6 +252,7 @@ textarea{width:100%;min-height:120px;font-size:16px;line-height:1.5;font-family:
     <button id="resetB"><span>↺</span>リセット</button>
   </div>
   <button class="big" id="doneB" disabled>完成！</button>
+  <div id="admBar"><button id="admBA">ビフォーを見る</button><button class="big" id="admX">もどる</button></div>
 </section>
 
 <div class="ov" id="clear"><div class="card">
@@ -239,7 +261,9 @@ textarea{width:100%;min-height:120px;font-size:16px;line-height:1.5;font-family:
   <div class="bubble" id="clMsg"></div>
   <div class="stars" id="clStars"></div>
   <p id="clInfo"></p>
+  <div class="ba" id="baView"><figure><figcaption>整理前</figcaption><div id="baBefore"></div></figure><i>→</i><figure><figcaption>整理後</figcaption><div id="baAfter"></div></figure></div>
   <div class="cardbtns">
+    <button id="admB">♡ ゆっくりながめる</button>
     <button id="baB">押している間 整理前</button>
     <button class="big" id="nextB">次のステージ</button>
     <button id="selB">ステージ選択へ</button>
@@ -589,7 +613,7 @@ function startStage(s){
  layout(true);
  if(messy){items.forEach(it=>{it.state='free';const[w,h]=dims(it);it.cx=rnd(w/2,Wc-w/2);it.cy=rnd(h/2,Math.max(h/2,trayTop-h/2));it.tilt=rnd(-25,25);place(it)});layout()}
  initLayout=items.map(it=>({cx:it.cx,cy:it.cy,rot:it.rot,tilt:it.tilt,state:it.state}));
- rulesWas=(S.rules||[]).map(()=>true);updateOrder();rulesWas=rulesState();updateOrder();
+ kindsWas=null;clearInterval(admT);$('#order .tag').textContent='ご注文';$('#game').classList.remove('admire','tidy');$('#cFace').classList.remove('joy');rulesWas=(S.rules||[]).map(()=>true);updateOrder();rulesWas=rulesState();updateOrder();
  if(S.rules&&S.rules.length)setTimeout(()=>toast('こだわり：'+S.rules.map(ruleText).join('・'),3200),500);
 }
 function makeEl(it){
@@ -649,9 +673,9 @@ function layout(first){
  const availW=Math.min($('#wrap').clientWidth,640),availH=Math.max(300,window.innerHeight-used-4);
  const boardH=PD.H+1,Cw=availW/Wc,gapPx=10;
  TP=Math.round(Math.max(40,Math.min(62,Cw*.82)));
- trayPx=2*TP+8+20+10;
+ trayPx=$('#game').classList.contains('admire')?0:2*TP+8+20+10;
  C=Math.max(22,Math.min(Cw,(availH-trayPx-gapPx)/boardH,96));
- if(C<TP*1.05){TP=Math.round(Math.max(36,Math.min(TP,C*.95)));trayPx=2*TP+38;C=Math.max(22,Math.min(Cw,(availH-trayPx-gapPx)/boardH,96))}
+ if(trayPx&&C<TP*1.05){TP=Math.round(Math.max(36,Math.min(TP,C*.95)));trayPx=2*TP+38;C=Math.max(22,Math.min(Cw,(availH-trayPx-gapPx)/boardH,96))}
  trayTop=boardH+gapPx/C;Hc=trayTop+trayPx/C;
  const sw=Wc*C;trayW=Math.max(sw,availW);
  stage.style.width=sw+'px';stage.style.height=Hc*C+'px';
@@ -778,6 +802,14 @@ function checkLines(){
 }
 /* order + progress */
 function placedCount(){const c={};items.forEach(i=>{if(i.state==='snap')c[i.k]=(c[i.k]||0)+1});return c}
+/* customer reactions */
+function cheer(n=1,big){
+ const f=$('#cFace');if(!f)return;f.classList.remove('hop');void f.offsetWidth;f.classList.add('hop');
+ const r=f.getBoundingClientRect();
+ for(let i=0;i<n;i++)setTimeout(()=>{const h=document.createElement('span');h.className='heart';h.textContent=pick(['♥','♡','♥']);
+  h.style.left=r.left+r.width*(.25+Math.random()*.5)+'px';h.style.top=r.top+r.height*.2+'px';h.style.setProperty('--hx',(Math.random()*30-15)+'px');
+  if(big)h.style.fontSize=(18+Math.random()*12)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),1400)},i*120);
+}
 /* customer wishes (こだわり) */
 function ruleText(r){const n=KINDS[r.k].name,n2=r.k2?KINDS[r.k2].name:'';return{adj:`${n}は隣同士`,left:`${n}は左側`,right:`${n}は右側`,edge:`${n}は端っこ`,apart:`${n}と${n2}ははなす`,center:`${n}は真ん中`}[r.t]||''}
 function ruleOK(r,pl,S,order){
@@ -793,12 +825,13 @@ function ruleOK(r,pl,S,order){
  return true;
 }
 const placedList=()=>items.filter(i=>i.state==='snap').map(i=>({k:i.k,c:geo(i).c.map(([x,y])=>[i.gx+x,i.gy+y])}));
-let rulesWas=[];
+let rulesWas=[],kindsWas=null;
 function rulesState(){const pl=placedList();return(S.rules||[]).map(r=>ruleOK(r,pl,S,PD.order))}
 function updateOrder(){
  const pc=placedCount(),rs=rulesState();
  $('#rules').innerHTML=(S.rules||[]).map((r,i)=>`<span class="chip rule${rs[i]?' ok':''}${rs[i]&&!rulesWas[i]?' pop':''}" data-r="${i}">${ruleText(r)}</span>`).join('');
- if(rs.some((v,i)=>v&&!rulesWas[i])&&!done)setTimeout(()=>{O(1320,0,.18,.05,'sine');O(1760,.07,.22,.04,'sine')},140);
+ if(rs.some((v,i)=>v&&!rulesWas[i])&&!done){setTimeout(()=>{O(1320,0,.18,.05,'sine');O(1760,.07,.22,.04,'sine')},140);cheer(3)}
+ const kd=Object.keys(PD.order).filter(k=>(pc[k]||0)===PD.order[k]);if(kindsWas&&kd.some(k=>!kindsWas.includes(k))&&!done)cheer(1);kindsWas=kd;
  rulesWas=rs;
  $('#chips').innerHTML=Object.keys(PD.order).map(k=>{const n=PD.order[k],have=pc[k]||0;return`<span class="chip${have===n?' ok':have>n?' over':''}" title="${KINDS[k].name}">${kindSVG(k)}<b>${KINDS[k].name}&nbsp;</b>${have}/${n}</span>`}).join('');
  $('#chips').classList.toggle('cmp',Object.keys(PD.order).length>6);
@@ -835,7 +868,9 @@ $('#doneB').addEventListener('click',()=>{
 /* ---------- clear ---------- */
 function starSVG(on){return`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="${on?'#ffc93c':'#eadbd0'}" stroke="${on?'#e8a520':'#d9c8bb'}" stroke-width="1.2" stroke-linejoin="round"/></svg>`}
 function finish(){
- done=true;stage.classList.add('done');select(null);updateOrder();
+ done=true;stage.classList.add('done');select(null);
+ items.forEach(it=>{if(it.state!=='snap'){it.state='tray';it.tilt=0}});refreshTray();updateOrder();
+ setTimeout(()=>{$('#cFace').innerHTML=face(themeOf(S.theme).cust,true);$('#cFace').classList.add('joy');cheer(7,true)},500);
  const last=items.filter(i=>i.state==='snap').pop();
  sFinal(last?last.mat:'wood');buzz(25);
  setTimeout(()=>{sweep.classList.remove('on');void sweep.offsetWidth;sweep.classList.add('on');sSweep()},200);
@@ -854,17 +889,38 @@ function finish(){
   $('#clStars').innerHTML=[0,1,2].map(i=>starSVG(i<stars).replace('<svg',`<svg class="${i<stars?'on':''}" style="animation-delay:${.15+i*.18}s"`)).join('');
   $('#clInfo').innerHTML=`<span class="pill"><i class="coin"></i>+${gain}</span> ${first&&nxt?'　新しいステージが解放されたよ！':''}${hints?`<br>ヒント${hints}回`:''}`;
   $('#baB').style.display=messy?'block':'none';
+  $('#baView').classList.toggle('on',messy);if(messy){$('#baBefore').innerHTML=beforeSVG();$('#baAfter').innerHTML=miniSVG(S,layoutNow)}
   $('#nextB').textContent=nxt?'次のステージ':(STAGES.find(q=>q.theme!==S.theme&&!prog[q.id]&&unlocked(q))?'ほかのテーマへ':'ステージ選択へ');
   $('#clear').classList.add('on');coinsUI();sStamp();
   [0,1,2].forEach(i=>{if(i<stars)setTimeout(()=>O(880*2**(PENTA[i*2]/12),0,.4,.06,'sine'),150+i*180)});
  },1300);
 }
-$('#nextB').addEventListener('click',()=>{audio();$('#clear').classList.remove('on');
+$('#nextB').addEventListener('click',()=>{audio();$('#clear').classList.remove('on');admire(false);$('#clear').classList.remove('on');
  const nxt=STAGES.find(q=>q.theme===S.theme&&q.lv===S.lv+1);
  if(nxt){startStage(nxt);return}
  const other=STAGES.find(q=>!prog[q.id]&&unlocked(q));if(other){themeSel=other.theme;LS.set('theme',themeSel)}
  renderSelect();show('select')});
 $('#selB').addEventListener('click',()=>{$('#clear').classList.remove('on');renderSelect();show('select')});
+function beforeSVG(){
+ const W=Wc*100,H=Math.max(trayTop,PD.H+1)*100,x0=50-ox*100,y0=50-oy*100;
+ const its=items.map((it,i)=>{const v=initLayout[i];if(!v||v.state!=='free')return'';
+  return`<g transform="translate(${x0+v.cx*100} ${y0+v.cy*100}) rotate(${v.rot*90+(v.tilt||0)}) translate(${-it.bw*50} ${-it.bh*50})">${D[it.k](it.bw*100,it.bh*100,it.cells)}</g>`}).join('');
+ return`<svg viewBox="${x0} ${y0} ${W} ${H}"><g transform="translate(0 0)">${frameSVG(S,(PD.W+1)*100,(PD.H+1)*100,'')}</g>${its}</svg>`;
+}
+let admT=null,admBefore=false;
+function admire(on){
+ const g=$('#game');g.classList.toggle('admire',on);g.classList.toggle('tidy',on&&messy);
+ $('#clear').classList.toggle('on',!on);clearInterval(admT);
+ if(admBefore)showBefore(false);admBefore=false;$('#admBA').textContent='ビフォーを見る';$('#baStamp').textContent='AFTER';$('#baStamp').className='after';
+ $('#admBA').style.display=messy?'block':'none';
+ $('#askT').textContent=on?`${themeOf(S.theme).custName}「${S.thanks}」`:S.ask;$('#order .tag').textContent=on?'ありがとう':'ご注文';
+ layout();
+ if(on)admT=setInterval(()=>{if(admBefore)return;const s=document.createElement('span');s.className='spark';s.textContent=pick(['✦','✧','·']);s.style.left=(ox+Math.random()*PD.W)*C+'px';s.style.top=(oy+Math.random()*PD.H)*C+'px';s.style.fontSize=(10+Math.random()*12)+'px';stage.appendChild(s);setTimeout(()=>s.remove(),1100)},650);
+}
+$('#admB').addEventListener('click',()=>{sTick();admire(true)});
+$('#admX').addEventListener('click',()=>{sTick();admire(false)});
+$('#admBA').addEventListener('click',()=>{admBefore=!admBefore;showBefore(admBefore);$('#clear').classList.remove('on');$('#clear').style.opacity=1;
+ $('#admBA').textContent=admBefore?'アフターを見る':'ビフォーを見る';$('#baStamp').textContent=admBefore?'BEFORE':'AFTER';$('#baStamp').className=admBefore?'':'after';sSweep()});
 const baB=$('#baB');
 function showBefore(on){$('#clear').style.opacity=on?0:1;items.forEach((it,i)=>{it.el.classList.add('slow');place(it,on?initLayout[i]:it)});stage.classList.toggle('clear',!on)}
 baB.addEventListener('pointerdown',e=>{e.preventDefault();showBefore(true);sTick()});
@@ -944,7 +1000,7 @@ document.addEventListener('touchmove',e=>{if(drag&&e.cancelable)e.preventDefault
 document.addEventListener('gesturestart',e=>e.preventDefault());
 sndUI();renderTitle();
 /* ---------- always run the newest version ---------- */
-const BUILD='20261212083100';let pendingUpdate=false;
+const BUILD='20261212083718';let pendingUpdate=false;
 function goNewest(){location.replace(location.pathname+'?v='+Date.now())}
 async function checkUpdate(){
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
