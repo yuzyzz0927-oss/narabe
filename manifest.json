@@ -1,6 +1,6 @@
 {
-  "name": "ならべびより",
-  "short_name": "ならべびより",
+  "name": "ならべじかん",
+  "short_name": "ならべじかん",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",
