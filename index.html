@@ -2,7 +2,15 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ならべびより">
+<meta name="theme-color" content="#ece3d6">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
 <title>ならべびより</title>
 <meta name="claude:search" content="ならべびより：ひたすら物を並べるだけのゆるいブラウザゲーム。お弁当箱のおかず、寿司桶のお寿司、ダンボールの荷物、引っ越し直後の部屋の家具、机の引き出しの文房具、駐車場の車、散らかった部屋をドラッグでぴったり並べて、次へ進む。得点なし、素材ごとの収納音と吸着演出、完成するとフタを閉めて仕上げる。まっさらスタートとぐちゃぐちゃスタートを選べる整頓パズル。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +24,7 @@ body{min-height:100vh;-webkit-user-select:none;user-select:none;-webkit-tap-high
 button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:999px;min-height:40px;padding:0 12px;background:var(--card);box-shadow:0 1px 0 rgba(0,0,0,.18);font-weight:700;font-size:14px}
 button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 button:active{transform:translateY(1px)}
-header{max-width:720px;margin:0 auto;padding:6px 8px 4px;display:flex;align-items:center;gap:6px}
+header{max-width:720px;margin:0 auto;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) 4px max(8px,env(safe-area-inset-left));display:flex;align-items:center;gap:6px}
 h1{font-size:16px;line-height:1.1;margin:0;font-weight:900;white-space:nowrap;flex:none}
 #where{font-size:12px;color:var(--soft);flex:1 1 auto;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar{display:flex;gap:4px;flex:none}

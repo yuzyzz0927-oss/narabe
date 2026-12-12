@@ -2,7 +2,7 @@
 
 ひたすら物を並べるだけのゲーム。点数も制限時間もなし。ぴったり並べて「次！」。
 
-**遊ぶ**: https://claude.ai/artifact/DdVnnTSXtrgy8rAH82XHxJ （スマホのブラウザでそのまま遊べます）
+**遊ぶ**: https://yuzyzz0927-oss.github.io/narabe/ （iPhoneはSafariで開いて「共有 → ホーム画面に追加」すると全画面で遊べます）
 
 ## コンセプト
 
@@ -40,6 +40,7 @@
 ## ファイル
 
 - `index.html` … ゲーム本体（HTML/CSS/JS 1ファイル、外部ライブラリなし）
+- `manifest.json`, `apple-touch-icon.png`, `icon-*.png` … ホーム画面に追加したとき用のアイコンと全画面設定
 
 ## 今後やりたいこと
 
