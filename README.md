@@ -36,7 +36,7 @@
 ## ファイル
 
 - `index.html` … ゲーム本体（HTML/CSS/JS 1ファイル、外部ライブラリなし）
-- `intro.mp4` … 起動時に流れるYUZUHIKA GAMESのロゴ動画（タップで再生、もう一度タップでスキップ）
+- `intro.mp4` … 起動時に流れるYUZUHIKA GAMESのロゴ動画（起動すると自動で再生、タップでスキップ）
 - `manifest.json`, `apple-touch-icon.png`, `icon-*.png` … ホーム画面に追加したとき用のアイコンと全画面設定
 
 ## 今後やりたいこと

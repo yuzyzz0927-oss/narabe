@@ -123,7 +123,7 @@ textarea{width:100%;min-height:120px;font-size:16px;line-height:1.5;font-family:
 </div>
 <div id="endbar"><button id="baB">押して 片付け前</button><button id="nextBig">次！</button></div>
 <div id="toast"></div>
-<div id="intro"><video id="introV" src="intro.mp4" playsinline webkit-playsinline preload="auto"></video><p>タップしてはじめる</p></div>
+<div id="intro"><video id="introV" src="intro.mp4" playsinline webkit-playsinline autoplay preload="auto"></video></div>
 
 <div class="ov" id="menu"><div class="card">
   <h2>ならべびより</h2>
@@ -612,7 +612,10 @@ renderMenu();$('#menu').classList.add('on');
 /* opening logo: first tap plays it with sound, tap again to skip */
 const intro=$('#intro'),iv=$('#introV');let introDone=false;
 const endIntro=()=>{if(introDone)return;introDone=true;intro.classList.add('out');try{iv.pause()}catch(e){}setTimeout(()=>intro.remove(),600)};
-intro.addEventListener('click',()=>{audio();if(intro.classList.contains('play')){endIntro();return}intro.classList.add('play');const p=iv.play();if(p&&p.catch)p.catch(endIntro)});
+intro.addEventListener('click',()=>{audio();endIntro()});
+// play automatically on launch: with sound if the browser allows it, otherwise muted
+intro.classList.add('play');
+{const p=iv.play();if(p&&p.catch)p.catch(()=>{iv.muted=true;const q=iv.play();if(q&&q.catch)q.catch(endIntro)})}
 iv.addEventListener('ended',()=>setTimeout(endIntro,200));
 iv.addEventListener('error',endIntro);
 }
