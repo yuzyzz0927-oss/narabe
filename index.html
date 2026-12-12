@@ -120,7 +120,7 @@ body[data-bg=bg_hoshi],.bgsw[data-bg=bg_hoshi]{background:radial-gradient(circle
 .chip.ok::after{content:"✓";margin-left:2px}
 .chip.over{background:#ffe3e3;color:#d64545}
 #wrap{position:relative}
-#stage{position:relative;margin:0 auto;touch-action:none}
+#stage{position:relative;margin:0 auto;touch-action:none;isolation:isolate;z-index:0}
 #box{position:absolute;left:0;top:0}
 #box svg{display:block;width:100%;height:100%;overflow:visible}
 #box .grid{transition:opacity .5s}
@@ -1124,7 +1124,7 @@ document.addEventListener('touchmove',e=>{if(drag&&e.cancelable)e.preventDefault
 document.addEventListener('gesturestart',e=>e.preventDefault());
 sndUI();renderTitle();
 /* ---------- always run the newest version ---------- */
-const BUILD='20261212100925';let pendingUpdate=false;
+const BUILD='20261212102059';let pendingUpdate=false;
 function goNewest(){location.replace(location.pathname+'?v='+Date.now())}
 async function checkUpdate(){
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
