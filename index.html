@@ -64,6 +64,21 @@ button:disabled{opacity:.45}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
 .tabs button{flex:none;scroll-snap-align:start;border-radius:999px;padding:0 16px}
 .tabs button[aria-pressed=true]{background:var(--purple);color:#fff;box-shadow:0 3px 0 #6a51b5}
+.tabs button.ssn{background:#e8f5ec;color:#2f7d4f}.tabs button.ssn[aria-pressed=true]{background:#2f7d4f;color:#fff;box-shadow:0 3px 0 #23603c}
+.seasonN{margin:0 0 8px;font-weight:900;color:#2f7d4f;font-size:14px}
+.shopB{background:#fff1d2;color:#a8700c}
+#shop .ent,#coll .ent.pt{text-align:center;display:flex;flex-direction:column;gap:4px;align-items:stretch}
+#shop .ent.on{box-shadow:0 0 0 3px #ff9fb8,0 3px 0 var(--line)}
+#shop .ent button{min-height:44px;font-size:14px;display:flex;align-items:center;justify-content:center;gap:4px}
+#shop .ent button.arm{background:#ffe1ea;color:#d64575}
+.pv{height:96px;display:flex;align-items:center;justify-content:center}
+.pv svg{max-width:100%;max-height:96px}
+.pv .fc{width:84px;height:84px}.pv .fc svg{width:100%;height:100%}
+.bgsw{width:100%;height:90px;border-radius:12px;background:linear-gradient(180deg,#ffe9e4,#fff6ef 40%,#f7ecf7)}
+body[data-bg=bg_check],.bgsw[data-bg=bg_check]{background:repeating-linear-gradient(0deg,rgba(255,160,185,.22) 0 22px,transparent 22px 44px),repeating-linear-gradient(90deg,rgba(255,160,185,.22) 0 22px,transparent 22px 44px),#fff8f6}
+body[data-bg=bg_sakura],.bgsw[data-bg=bg_sakura]{background:radial-gradient(circle at 15% 20%,#ffc2d4 0 5px,transparent 6px),radial-gradient(circle at 75% 12%,#ffd1de 0 4px,transparent 5px),radial-gradient(circle at 55% 45%,#ffc2d4 0 4px,transparent 5px),radial-gradient(circle at 88% 70%,#ffd1de 0 5px,transparent 6px),radial-gradient(circle at 30% 80%,#ffc2d4 0 4px,transparent 5px),linear-gradient(180deg,#ffeef3,#ffe0ea);background-size:220px 220px,220px 220px,220px 220px,220px 220px,220px 220px,100% 100%}
+body[data-bg=bg_umi],.bgsw[data-bg=bg_umi]{background:linear-gradient(180deg,#c9ecff,#8fd0ee 55%,#f6e7c6 85%)}
+body[data-bg=bg_hoshi],.bgsw[data-bg=bg_hoshi]{background:radial-gradient(circle at 12% 18%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 70% 10%,#fff 0 2px,transparent 2.5px),radial-gradient(circle at 40% 35%,#fff8c8 0 1.5px,transparent 2px),radial-gradient(circle at 88% 40%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 25% 60%,#fff 0 1px,transparent 1.5px),linear-gradient(180deg,#2c3166,#6a5c9e 60%,#e7b9d2);background-size:180px 180px,180px 180px,180px 180px,180px 180px,180px 180px,100% 100%}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
 .modes button{border-radius:14px;text-align:center;line-height:1.2;padding:6px}
 .modes button small{display:block;font-weight:500;color:var(--soft);font-size:12px}
@@ -191,6 +206,10 @@ button:disabled{opacity:.45}
 #coll .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:8px}
 #coll .ent{background:var(--card);border-radius:16px;padding:8px;box-shadow:0 3px 0 var(--line);font-size:13px;font-weight:700}
 #coll .ent svg{width:100%;height:auto;display:block}
+#shop .grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}
+#shop .ent{background:var(--card);border-radius:16px;padding:8px;box-shadow:0 3px 0 var(--line);font-size:13px;font-weight:700}
+#coll .ent.pt.no .pv{filter:brightness(0) opacity(.12)}
+#coll .ent.pt .pv svg{width:auto;max-width:100%;height:auto;max-height:80px}
 #coll .ent.no{opacity:.45}
 textarea{width:100%;min-height:120px;font-size:16px;line-height:1.5;font-family:inherit;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);padding:10px;-webkit-user-select:text;user-select:text}
 #toast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 16px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:80;font-size:14px;width:max-content;max-width:88vw;text-align:center;line-height:1.4}
@@ -221,7 +240,7 @@ textarea{width:100%;min-height:120px;font-size:16px;line-height:1.5;font-family:
 </section>
 
 <section class="scr" id="select">
-  <div class="hd"><button id="backT" aria-label="タイトルへ">もどる</button><h2>ステージ</h2><span class="pill"><i class="coin"></i><span class="coins">0</span></span></div>
+  <div class="hd"><button id="backT" aria-label="タイトルへ">もどる</button><h2>ステージ</h2><button id="shopB" class="shopB">ショップ</button><span class="pill"><i class="coin"></i><span class="coins">0</span></span></div>
   <div class="tabs" id="tabs"></div>
   <div class="modes" id="modes"></div>
   <div class="cards" id="cards"></div>
@@ -272,8 +291,15 @@ textarea{width:100%;min-height:120px;font-size:16px;line-height:1.5;font-family:
 
 <div class="ov" id="coll"><div class="card" style="text-align:left">
   <div class="hd"><h2 style="color:var(--ink)">図鑑</h2><button id="collX">とじる</button></div>
-  <p>完成させた配置がここに集まるよ。</p>
+  <div class="tabs" id="collTabs"></div>
+  <p id="collP">完成させた配置がここに集まるよ。</p>
   <div class="grid2" id="collG"></div>
+</div></div>
+<div class="ov" id="shop"><div class="card" style="text-align:left">
+  <div class="hd"><h2 style="color:var(--ink)">ショップ</h2><span class="pill"><i class="coin"></i><span class="coins">0</span></span><button id="shopX">とじる</button></div>
+  <p>あそんで集めたコインで交換できるよ。</p>
+  <div class="tabs" id="shopTabs"></div>
+  <div class="grid2" id="shopG"></div>
 </div></div>
 
 <div class="ov" id="sets"><div class="card">
@@ -388,6 +414,14 @@ D.gunkan3=(W,H,cells)=>polyFill(cells,'#f2e8d0',0,10)+cells.map(([x,y])=>{const 
 D.karaageT=(W,H,c)=>D.karaage3(W,H,c);
 D.gunkanT=(W,H,c)=>D.gunkan3(W,H,c);
 D.potesara=(W,H,cells)=>polyFill(cells,'#b9e08f','#8cbf5e',8)+cells.map(([x,y])=>{const cx=x*100+50,cy=y*100+52;return Ci(cx,cy,34,'#f7ebbd')+Ci(cx-12,cy-8,14,'#fbf3d6')+Ci(cx+12,cy+10,6,'#f08a3a')+Ci(cx-14,cy+12,5,'#6cb84f')+Ci(cx+8,cy-14,5,'#6cb84f')+Ci(cx+16,cy-2,4,'#f08a3a')}).join('');
+const bow=(x,y,c,e)=>E(x-13,y,13,8,c,st(e,2))+E(x+13,y,13,8,c,st(e,2))+Ci(x,y,6,e);
+const giftD=(c,e,rb,rbe)=>(W,H)=>R(8,16,W-16,H-24,10,c,st(e,4))+R(W/2-8,16,16,H-24,0,rb)+R(8,(H+8)/2-7,W-16,14,0,rb)+bow(W/2,18,rb,rbe);
+D.giftS=giftD('#e8505b','#c23a45','#ffd35a','#e0a820');
+D.giftM=giftD('#4fae74','#3a8a59','#e8505b','#c23a45');
+D.giftL=giftD('#6fa8e6','#4f86c6','#f4f4f8','#c9cbd6');
+D.stocking=(W,H,cells)=>polyFill(cells,'#e14b4b','#b83232',6)+R(6,6,88,28,12,'#fff',st('#eee',2))+Ci(150,150,16,'#fff')+Ci(40,120,6,'#fff')+Ci(60,160,6,'#fff')+Ci(110,170,6,'#fff');
+D.candy=(W,H)=>R(10,32,W-20,36,18,'#fff',st('#e6d6d6',2))+rep(7,i=>P(`M${34+i*36} 32L${50+i*36} 32L${34+i*36} 68L${18+i*36} 68Z`,'#e8505b'))+R(10,32,W-20,36,18,'none',st('#d6c0c0',2));
+D.teddy=()=>Ci(28,30,13,'#c9946a')+Ci(72,30,13,'#c9946a')+Ci(50,55,34,'#c9946a')+E(50,66,13,10,'#ecd0b0')+Ci(50,62,4,'#3b2a1d')+Ci(39,50,4,'#3b2a1d')+Ci(61,50,4,'#3b2a1d')+bow(50,86,'#e8505b','#c23a45');
 D.bus=(W,H)=>R(6,10,W-12,H-20,22,'#f2b84b',st('#c98a22',3))+R(18,24,W-36,H-48,12,'#fff3d2')+rep(6,i=>R(34+i*54,32,40,H-64,6,'#9fd0e8'))+R(W-26,26,10,26,4,'#ffe38a')+R(W-26,H-52,10,26,4,'#ffe38a')+R(14,H/2-6,W-28,12,0,'#e05a3a');
 D.shoes=(W,H)=>[0,1].map(i=>P(`M${12+i*90} ${H*.28}Q${30+i*90} 14 ${60+i*90} 22Q${92+i*90} 30 ${94+i*90} ${H/2}Q${92+i*90} ${H-18} ${60+i*90} ${H-22}Q${24+i*90} ${H-16} ${12+i*90} ${H*.7}Z`,'#f28ba8',st('#d0607f'))+E(56+i*90,H/2,22,14,'#fde3ea')).join('');
 D.cosme=()=>R(28,16,44,70,12,'#f6c1d4',st('#e293b1'))+R(36,8,28,16,5,'#c9a7e6')+R(36,40,28,14,4,'#fff','opacity=".7"');
@@ -402,7 +436,18 @@ D.desk=(W,H)=>R(4,8,W-8,H-16,8,'#e3b789')+R(W/2-30,24,60,40,4,'#7d7f86')+R(W/2-2
 D.towel=(W,H)=>{const c=pick(['#9fd4ec','#f6b7c8','#bfe3a5']);return R(8,10,W-16,H-20,12,c)+R(8,26,W-16,10,0,'#fff','opacity=".6"')+R(8,H-36,W-16,10,0,'#fff','opacity=".6"')};
 
 /* customers (original simple animals) */
-function face(t,happy){
+function outfitSVG(id,t){
+ const top=t==='usagi'?14:t==='kuma'?6:20;
+ return({
+  out_ribbon:()=>bowR(70,top+10),
+  out_glasses:()=>Ci(38,52,10,'rgba(255,255,255,.25)',st('#4a3a33',3))+Ci(62,52,10,'rgba(255,255,255,.25)',st('#4a3a33',3))+Ln(48,52,52,52,'#4a3a33',3),
+  out_santa:()=>P(`M24 ${top+18}Q44 ${top-22} 80 ${top+4}L74 ${top+18}Z`,'#e14b4b')+R(20,top+14,60,10,5,'#fff')+Ci(82,top+4,7,'#fff'),
+  out_crown:()=>P(`M32 ${top+12}L35 ${top-6}L43 ${top+4}L50 ${top-10}L57 ${top+4}L65 ${top-6}L68 ${top+12}Z`,'#ffd447',st('#e0a820',2))+Ci(50,top+4,3,'#e8505b'),
+  out_flower:()=>[0,1,2,3,4].map(i=>Ci(26+9*Math.cos(i*1.257),top+14+9*Math.sin(i*1.257),6,'#ffb3c8')).join('')+Ci(26,top+14,4,'#ffd35a')
+ }[id]||(()=>''))();
+}
+const bowR=(x,y)=>P(`M${x} ${y}L${x-14} ${y-9}L${x-14} ${y+9}Z`,'#ff7fa3')+P(`M${x} ${y}L${x+14} ${y-9}L${x+14} ${y+9}Z`,'#ff7fa3')+Ci(x,y,4.5,'#e85b86');
+function face(t,happy,outfit){
  const eyes=happy?P('M32 54q6-8 12 0','none',st('#3b2a1d',4))+P('M56 54q6-8 12 0','none',st('#3b2a1d',4)):Ci(38,52,4.5,'#3b2a1d')+Ci(62,52,4.5,'#3b2a1d');
  const mouth=happy?P('M42 66q8 9 16 0','#e86a6a'):P('M44 66q6 5 12 0','none',st('#3b2a1d',3));
  const cheek=E(28,62,7,4,'#ffb3b3','opacity=".8"')+E(72,62,7,4,'#ffb3b3','opacity=".8"');
@@ -414,7 +459,7 @@ function face(t,happy){
   fukurou:()=>P('M20 30L28 16L38 28Z','#b99a7a')+P('M80 30L72 16L62 28Z','#b99a7a')+Ci(50,56,34,'#b99a7a')+Ci(38,52,12,'#fff6e8')+Ci(62,52,12,'#fff6e8')+P('M46 62L54 62L50 70Z','#f2a23a'),
   inu:()=>E(22,44,10,20,'#c98e58')+E(78,44,10,20,'#c98e58')+Ci(50,56,32,'#f0d2a8')+E(50,68,12,9,'#fff4e4')+Ci(50,62,5,'#3b2a1d')
  };
- return `<svg viewBox="0 0 100 100">${(F[t]||F.neko)()}${t==='fukurou'?'':cheek}${eyes}${t==='fukurou'||t==='hiyoko'?'':mouth}</svg>`;
+ return `<svg viewBox="0 0 100 100" overflow="visible">${(F[t]||F.neko)()}${t==='fukurou'?'':cheek}${eyes}${t==='fukurou'||t==='hiyoko'?'':mouth}${outfitSVG(outfit===undefined?equip.outfit:outfit,t)}</svg>`;
 }
 
 /* ---------- kinds: name, canonical cells (or w,h), sound material ---------- */
@@ -423,7 +468,7 @@ const KINDS={
  gohan:K('ごはん',2,2,'food'),onigiri:K('おにぎり',1,1,'food'),karaage:K('唐揚げ',1,1,'food'),karaage3:K('唐揚げ盛り',0,0,'food',[[0,0],[0,1],[1,1]]),karaageT:K('唐揚げタワー',0,0,'food',[[0,0],[1,0],[2,0],[1,1]]),potesara:K('ポテサラ',0,0,'food',[[0,0],[1,0],[1,1],[2,1]]),
  tamago:K('卵焼き',2,1,'food'),sausage:K('ウインナー',2,1,'food'),yakisake:K('焼き鮭',2,1,'food'),ebi:K('エビフライ',3,1,'food'),
  broccoli:K('ブロッコリー',1,1,'food'),tomato:K('ミニトマト',1,1,'food'),hourensou:K('ほうれん草',2,1,'food'),kinpira:K('きんぴら',2,1,'food'),
- maguro:K('まぐろ',2,1,'sushi'),salmon:K('サーモン',2,1,'sushi'),tamagoN:K('たまご',2,1,'sushi'),ebiN:K('えび',2,1,'sushi'),gunkanT:K('軍艦盛り',0,0,'sushi',[[0,0],[1,0],[2,0],[1,1]]),ika:K('いか',2,1,'sushi'),
+ maguro:K('まぐろ',2,1,'sushi'),salmon:K('サーモン',2,1,'sushi'),tamagoN:K('たまご',2,1,'sushi'),ebiN:K('えび',2,1,'sushi'),giftS:K('小さいプレゼント',1,1,'card'),giftM:K('プレゼント',2,1,'card'),giftL:K('大きいプレゼント',2,2,'card'),stocking:K('くつした',0,0,'cloth',[[0,0],[0,1],[1,1]]),candy:K('キャンディ',3,1,'plastic'),teddy:K('くまのぬいぐるみ',1,1,'cloth'),gunkanT:K('軍艦盛り',0,0,'sushi',[[0,0],[1,0],[2,0],[1,1]]),ika:K('いか',2,1,'sushi'),
  hamachi:K('はまち',2,1,'sushi'),ikura:K('いくら',1,1,'sushi'),maki:K('まきずし',1,1,'sushi'),gunkan3:K('いくら盛り',0,0,'sushi',[[0,0],[0,1],[1,1]]),
  kei:K('軽自動車',2,1,'car'),sedan:K('普通車',3,1,'car'),truck:K('トラック',3,2,'car'),bus:K('バス',4,2,'car'),
  shirt:K('服',1,1,'cloth'),towel:K('タオル',2,1,'cloth'),shoes:K('靴',2,1,'plastic'),cosme:K('化粧品',1,1,'dish'),jeans:K('ズボン',3,1,'cloth'),
@@ -442,6 +487,7 @@ const THEMES=[
  {id:'park',name:'駐車場',shop:'駐車場',cust:'hiyoko',custName:'ひよこさん',bg:'#eef3e2'},
  {id:'bag',name:'荷物',shop:'旅の荷造り',cust:'usagi',custName:'うさぎさん',bg:'#f3e9ff'},
  {id:'desk',name:'引き出し',shop:'文房具の整理',cust:'fukurou',custName:'ふくろうさん',bg:'#fff4dc'},
+ {id:'xmas',name:'クリスマス',shop:'サンタのお手伝い',cust:'usagi',custName:'うさぎさん',bg:'#fdeaea',season:{from:'11-15',to:'12-25',label:'冬の期間限定'}},
  {id:'room',name:'部屋',shop:'お部屋づくり',cust:'inu',custName:'いぬさん',bg:'#e9f6f1'}
 ];
 
@@ -490,7 +536,14 @@ const STAGES=[
  {id:'r2',theme:'room',lv:1,title:'ラグのあるリビング',ask:'ラグも敷きたいワン',thanks:'くつろげる部屋になったワン',
   grid:['AAAwwB','AAACDB','EEFFGG','HHFFII','JJJddK'],key:{A:'bed',B:'shelf',C:'chair',D:'plant',E:'desk',F:'rug',G:'tv',H:'shelf',I:'shelf',J:'sofa',K:'plant'},decoys:['chair','tv']},
  {id:'r3',theme:'room',lv:2,title:'柱のあるワンルーム',ask:'L字ソファを入れたいワン！',thanks:'理想の部屋だワン〜！',
-  grid:['AAAwwBC','AAADEBC','FFG#HHI','SSSJKKI','MMSddNN'],key:{A:'bed',B:'shelf',C:'shelf',D:'chair',E:'plant',F:'tv',G:'chair',H:'desk',I:'shelf',S:'lsofa',J:'plant',K:'desk',M:'desk',N:'tv'},decoys:['chair','plant']}
+  grid:['AAAwwBC','AAADEBC','FFG#HHI','SSSJKKI','MMSddNN'],key:{A:'bed',B:'shelf',C:'shelf',D:'chair',E:'plant',F:'tv',G:'chair',H:'desk',I:'shelf',S:'lsofa',J:'plant',K:'desk',M:'desk',N:'tv'},decoys:['chair','plant']},
+ {id:'x1',theme:'xmas',lv:0,title:'プレゼントの箱づめ',ask:'サンタさんのプレゼント、箱につめてくれる？',thanks:'これでみんなに届けられる！',
+  grid:['AABC','AADC','EEFG'],key:{A:'giftL',B:'giftS',C:'giftM',D:'giftS',E:'giftM',F:'teddy',G:'giftS'}},
+ {id:'x2',theme:'xmas',lv:1,title:'ツリーの下',ask:'ツリーの飾りをよけて、くつしたも入れてね',thanks:'わあ、ツリーの下がにぎやか！',
+  grid:['AABCC','AAB#D','EEFDD','HHHIJ'],key:{A:'giftL',B:'giftM',C:'giftM',D:'stocking',E:'giftM',F:'giftS',H:'candy',I:'teddy',J:'giftS'},decoys:['giftS']},
+ {id:'x3',theme:'xmas',lv:2,title:'サンタのそり',ask:'小さいプレゼントはまとめて、くつしたは端っこにね！',thanks:'メリークリスマス！ありがとう！',
+  grid:['.AABB.','CLLKKD','CLLKKD','EST#HH','EEUUU.'],key:{A:'giftM',B:'giftM',C:'giftM',L:'giftL',K:'giftL',D:'giftM',E:'stocking',S:'giftS',T:'giftS',H:'giftM',U:'candy'},decoys:['teddy'],
+  rules:[{t:'adj',k:'giftS'},{t:'edge',k:'stocking'}]},
 ];
 const LV=['初級','中級','上級','達人'];
 
@@ -525,11 +578,14 @@ function frameSVG(S,W,H,grid){ // W,H in units incl. 50 margin
  const special=(fn)=>{let o='';S.grid.forEach((row,y)=>[...row].forEach((ch,x)=>{o+=fn(ch,50+x*100,50+y*100)}));return o};
  const outline=S.shape==='oct'?`M${50+90} 14L${W-140} 14L${W-14} ${140}L${W-14} ${H-140}L${W-140} ${H-14}L140 ${H-14}L14 ${H-140}L14 140Z`:S.shape==='round'?null:null;
  if(t==='bento'){
-  s+=S.shape==='oct'?P(outline,'#c4553f',st('#a8402f',6))+P(`M140 36L${W-150} 36L${W-36} 150L${W-36} ${H-150}L${W-150} ${H-36}L150 ${H-36}L36 ${H-150}L36 150Z`,'#3a2620'):R(4,4,W-8,H-8,40,'#c4553f',st('#a8402f',6))+R(40,40,W-80,H-80,18,'#3a2620');
+  const k=skin('bento');s+=S.shape==='oct'?P(outline,k.rim,st(k.edge,6))+P(`M140 36L${W-150} 36L${W-36} 150L${W-36} ${H-150}L${W-150} ${H-36}L150 ${H-36}L36 ${H-150}L36 150Z`,k.in):R(4,4,W-8,H-8,40,k.rim,st(k.edge,6))+R(40,40,W-80,H-80,18,k.in)+(k.deco?k.deco(W,H):'');
   s+=special((ch,x,y)=>ch==='#'?P(`M${x+10} ${y+90}L${x+50} ${y+8}L${x+90} ${y+90}L${x+70} ${y+60}L${x+50} ${y+90}L${x+30} ${y+60}Z`,'#4fb35a',st('#2f8a3e',3)):'');
+ }else if(t==='xmas'){
+  s+=R(0,0,W,H,24,'#2f7d4f',st('#23603c',6))+R(32,32,W-64,H-64,12,'#fff6e8')+R(W/2-14,0,28,H,0,'rgba(232,80,91,.85)')+R(0,H/2-14,W,28,0,'rgba(232,80,91,.85)')+R(40,40,W-80,H-80,8,'#fff6e8')+rep(Math.round(W/60),i=>Ci(20+i*60,18,5,i%2?'#ffd35a':'#fff'));
+  s+=special((ch,x,y)=>ch==='#'?P(`M${x+50} ${y+10}L${x+82} ${y+80}L${x+18} ${y+80}Z`,'#3f9a5f',st('#2f7d4f',3))+R(x+42,y+78,16,14,3,'#9a6b3c')+Ci(x+50,y+12,7,'#ffd35a')+Ci(x+40,y+50,5,'#e8505b')+Ci(x+60,y+64,5,'#6fa8e6'):'');
  }else if(t==='sushi'){
   if(S.shape==='round')s+=Ci(cx,cy,W/2-2,'#c79158',st('#a06a35',4))+Ci(cx,cy,W/2-16,'none',st('#e0ad73',6))+Ci(cx,cy,W/2-30,'none',st('#b5652d',8))+Ci(cx,cy,W/2-44,'#2b1d18');
-  else s+=R(4,4,W-8,H-8,26,'#d2463b',st('#b33429',6))+R(40,40,W-80,H-80,12,'#2b1d18');
+  else{const k=skin('sushi');s+=R(4,4,W-8,H-8,26,k.rim,st(k.edge,6))+R(40,40,W-80,H-80,12,k.in)+(k.deco?k.deco(W,H):'')}
   s+=special((ch,x,y)=>ch==='#'?Ci(x+50,y+50,40,'#bfe39a')+rep(4,i=>E(x+38+i*8,y+50,22,9,'#f7b8c0',`transform="rotate(${-30+i*20} ${x+50} ${y+50})"`)):'');
  }else if(t==='park'){
   s+=R(0,0,W,H,16,'#c9c6bd')+R(40,40,W-80,H-80,8,'#5d6068');
@@ -548,14 +604,14 @@ function frameSVG(S,W,H,grid){ // W,H in units incl. 50 margin
    ch==='#'?R(x+10,y+10,80,80,6,'#d9d0c4',st('#b9ad9d',3)):'');
  }
  // cut-out corners ('.') on plain frames
- if(!S.shape){const rim={bento:'#c4553f',sushi:'#d2463b',park:'#c9c6bd',bag:'#8fb9e6',desk:'#d2a170',room:'#fffaf4'}[t];
+ if(!S.shape){const rim={bento:skin('bento').rim,sushi:skin('sushi').rim,park:'#c9c6bd',bag:'#8fb9e6',desk:'#d2a170',room:'#fffaf4',xmas:'#2f7d4f'}[t];
   s+=special((ch,px,py)=>{if(ch!=='.')return'';const gx=(px-50)/100,gy=(py-50)/100,l=gx===0?14:2,r=gx===gw-1?14:2,u=gy===0?14:2,d=gy===gh-1?14:2;
    return R(px-l,py-u,100+l+r,100+u+d,16,rim)})}
  // window/door labels
  S.grid.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch==='w'||ch==='d')s+=`<text x="${100+x*100}" y="${108+y*100}" font-size="26" text-anchor="middle" fill="#8f7d74" font-weight="700">${ch==='w'?'窓':'ドア'}</text>`}));
  return s+(grid||'');
 }
-function gridSVG(S){const col=['bag','desk','room'].includes(S.theme)?'rgba(110,80,60,.3)':'rgba(255,255,255,.3)';let s='';S.grid.forEach((row,y)=>[...row].forEach((ch,x)=>{if(/[A-Z]/.test(ch))s+=R(53+x*100,53+y*100,94,94,10,'none',`stroke="${col}" stroke-width="3" stroke-dasharray="10 8"`)}));return`<g class="grid">${s}</g>`}
+function gridSVG(S){const col=(['bag','desk','room','xmas'].includes(S.theme)||((S.theme==='bento'||S.theme==='sushi')&&!S.shape&&skin(S.theme).light)||(S.theme==='bento'&&S.shape==='oct'&&skin('bento').light))?'rgba(110,80,60,.3)':'rgba(255,255,255,.3)';let s='';S.grid.forEach((row,y)=>[...row].forEach((ch,x)=>{if(/[A-Z]/.test(ch))s+=R(53+x*100,53+y*100,94,94,10,'none',`stroke="${col}" stroke-width="3" stroke-dasharray="10 8"`)}));return`<g class="grid">${s}</g>`}
 // miniature of a stage with a layout ([{k,gx,gy,rot}]) or its solution
 function miniSVG(S,layout){
  const W=(S.grid[0].length+1)*100,H=(S.grid.length+1)*100;
@@ -566,6 +622,37 @@ function miniSVG(S,layout){
  return`<svg viewBox="0 0 ${W} ${H}">${frameSVG(S,W,H,'')}${its}</svg>`;
 }
 
+/* ---------- shop ---------- */
+const woodDeco=(W,H)=>rep(Math.max(2,Math.round(H/120)),i=>Ln(14,30+i*110,W-14,24+i*110,'rgba(140,90,40,.25)',3));
+const goldDeco=(W,H)=>R(18,18,W-36,H-36,30,'none',st('#d9b04a',3));
+const SHOP=[
+ {id:'bento_def',cat:'bento',name:'赤いお弁当箱',price:0,v:{rim:'#c4553f',edge:'#a8402f',in:'#3a2620'}},
+ {id:'bento_kuro',cat:'bento',name:'黒うるしのお重',price:60,v:{rim:'#2b2522',edge:'#0f0c0b',in:'#6b2a22',deco:goldDeco}},
+ {id:'bento_sakura',cat:'bento',name:'さくらのお弁当箱',price:80,v:{rim:'#f5a8bf',edge:'#e07f9c',in:'#fff4f6',light:true}},
+ {id:'bento_wappa',cat:'bento',name:'まげわっぱ',price:100,v:{rim:'#d9a86c',edge:'#b07d45',in:'#f3dfbf',light:true,deco:woodDeco}},
+ {id:'sushi_def',cat:'sushi',name:'赤い寿司台',price:0,v:{rim:'#d2463b',edge:'#b33429',in:'#2b1d18'}},
+ {id:'sushi_kuro',cat:'sushi',name:'黒うるしの寿司台',price:60,v:{rim:'#2f2a28',edge:'#111',in:'#6b2a22',deco:goldDeco}},
+ {id:'sushi_hinoki',cat:'sushi',name:'ひのきの寿司げた',price:80,v:{rim:'#e2c08e',edge:'#c49a5e',in:'#f6e6c8',light:true,deco:woodDeco}},
+ {id:'sushi_gold',cat:'sushi',name:'金の大皿',price:150,v:{rim:'#f2c94c',edge:'#d4a72c',in:'#2b1d18',deco:goldDeco}},
+ {id:'bg_def',cat:'bg',name:'いつもの背景',price:0},
+ {id:'bg_check',cat:'bg',name:'ギンガムチェック',price:50},
+ {id:'bg_sakura',cat:'bg',name:'さくら',price:70},
+ {id:'bg_umi',cat:'bg',name:'海',price:70},
+ {id:'bg_hoshi',cat:'bg',name:'星空',price:90},
+ {id:'out_none',cat:'outfit',name:'なし',price:0},
+ {id:'out_ribbon',cat:'outfit',name:'リボン',price:40},
+ {id:'out_glasses',cat:'outfit',name:'まるメガネ',price:40},
+ {id:'out_flower',cat:'outfit',name:'花かざり',price:50},
+ {id:'out_santa',cat:'outfit',name:'サンタ帽',price:60},
+ {id:'out_crown',cat:'outfit',name:'王冠',price:150}
+];
+const SHOPCAT=[['bento','お弁当箱'],['sushi','寿司台'],['bg','背景'],['outfit','お客さんの服']];
+let equip=Object.assign({bento:'bento_def',sushi:'sushi_def',bg:'bg_def',outfit:'out_none'},LS.get('equip',{})),owned=LS.get('owned',{}),skinPeek={};
+const own=id=>!SHOP.find(x=>x.id===id).price||!!owned[id];
+function skin(cat){const id=skinPeek[cat]||equip[cat];return(SHOP.find(x=>x.id===id)||SHOP.find(x=>x.cat===cat&&!x.price)).v}
+function applyBg(){document.body.dataset.bg=equip.bg}
+function inSeason(t){if(!t||!t.season)return true;const d=new Date(),md=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),{from,to}=t.season;return from<=to?md>=from&&md<=to:md>=from||md<=to}
+
 /* ---------- state ---------- */
 let prog=LS.get('prog',{}),coins=LS.get('coins',0),sound=LS.get('sound',true),modeSel=LS.get('mode','arrange'),themeSel=LS.get('theme','bento');
 let S=null,PD=null,items=[],C=60,Wc=7,Hc=10,ox=.5,oy=.5,Z=10,done=false,drag=null,ts=.6,trayTop=0,combo=0,lines=new Set(),messy=false,hints=0,undoStack=[],sel=null,initLayout=[];
@@ -575,15 +662,17 @@ const valid=(x,y)=>/[A-Z]/.test(cellAt(S,x,y)||'');
 const themeOf=id=>THEMES.find(t=>t.id===id);
 const unlocked=s=>s.lv===0||!!prog[STAGES.find(q=>q.theme===s.theme&&q.lv===s.lv-1).id];
 
-function show(id){if(pendingUpdate&&id!=='game'){goNewest();return}document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===id));window.scrollTo(0,0)}
+function show(id){if(pendingUpdate&&id!=='game'){goNewest();return}$('#toast').classList.remove('on');document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===id));window.scrollTo(0,0)}
 function coinsUI(){document.querySelectorAll('.coins').forEach(e=>e.textContent=coins.toLocaleString())}
 
 /* ---------- title / select ---------- */
 function renderTitle(){coinsUI()}
 function renderSelect(){
- $('#tabs').innerHTML=THEMES.map(t=>`<button data-t="${t.id}" aria-pressed="${t.id===themeSel}">${t.name}</button>`).join('');
+ if(!inSeason(themeOf(themeSel)))themeSel='bento';
+ $('#tabs').innerHTML=THEMES.filter(inSeason).map(t=>`<button data-t="${t.id}" aria-pressed="${t.id===themeSel}"${t.season?' class="ssn"':''}>${t.name}</button>`).join('');
  $('#modes').innerHTML=[['arrange','並べる','空の枠に配置する'],['tidy','整理する','ごちゃごちゃから整える']].map(([k,n,s])=>`<button data-m="${k}" aria-pressed="${k===modeSel}">${n}<small>${s}</small></button>`).join('');
- $('#cards').innerHTML=STAGES.filter(s=>s.theme===themeSel).map(s=>{const p=prog[s.id],u=unlocked(s),n=p?p.stars:0;
+ const th=themeOf(themeSel),sn=th.season?`<p class="seasonN">✦ ${th.season.label}（${+th.season.to.slice(0,2)}月${+th.season.to.slice(3)}日まで）</p>`:'';
+ $('#cards').innerHTML=sn+STAGES.filter(s=>s.theme===themeSel).map(s=>{const p=prog[s.id],u=unlocked(s),n=p?p.stars:0;
   return`<button class="sc${u?'':' lock'}" data-s="${s.id}" ${u?'':'aria-disabled="true"'}>${miniSVG(s,p?p.layout:[])}<span><span class="lv lv${s.lv}">${LV[s.lv]}</span><b>${s.title}</b><small>${u?(p?'クリア済み':'挑戦できるよ'):'前のステージをクリアで解放'}</small></span><span class="st">${[0,1,2].map(i=>i<n?'<i>★</i>':'★').join('')}</span></button>`}).join('');
  coinsUI();
 }
@@ -890,7 +979,7 @@ function finish(){
   $('#clInfo').innerHTML=`<span class="pill"><i class="coin"></i>+${gain}</span> ${first&&nxt?'　新しいステージが解放されたよ！':''}${hints?`<br>ヒント${hints}回`:''}`;
   $('#baB').style.display=messy?'block':'none';
   $('#baView').classList.toggle('on',messy);if(messy){$('#baBefore').innerHTML=beforeSVG();$('#baAfter').innerHTML=miniSVG(S,layoutNow)}
-  $('#nextB').textContent=nxt?'次のステージ':(STAGES.find(q=>q.theme!==S.theme&&!prog[q.id]&&unlocked(q))?'ほかのテーマへ':'ステージ選択へ');
+  $('#nextB').textContent=nxt?'次のステージ':(STAGES.find(q=>q.theme!==S.theme&&!prog[q.id]&&unlocked(q)&&inSeason(themeOf(q.theme)))?'ほかのテーマへ':'ステージ選択へ');
   $('#clear').classList.add('on');coinsUI();sStamp();
   [0,1,2].forEach(i=>{if(i<stars)setTimeout(()=>O(880*2**(PENTA[i*2]/12),0,.4,.06,'sine'),150+i*180)});
  },1300);
@@ -898,7 +987,7 @@ function finish(){
 $('#nextB').addEventListener('click',()=>{audio();$('#clear').classList.remove('on');admire(false);$('#clear').classList.remove('on');
  const nxt=STAGES.find(q=>q.theme===S.theme&&q.lv===S.lv+1);
  if(nxt){startStage(nxt);return}
- const other=STAGES.find(q=>!prog[q.id]&&unlocked(q));if(other){themeSel=other.theme;LS.set('theme',themeSel)}
+ const other=STAGES.find(q=>!prog[q.id]&&unlocked(q)&&inSeason(themeOf(q.theme)));if(other){themeSel=other.theme;LS.set('theme',themeSel)}
  renderSelect();show('select')});
 $('#selB').addEventListener('click',()=>{$('#clear').classList.remove('on');renderSelect();show('select')});
 function beforeSVG(){
@@ -927,9 +1016,44 @@ baB.addEventListener('pointerdown',e=>{e.preventDefault();showBefore(true);sTick
 for(const ev of['pointerup','pointerleave','pointercancel'])baB.addEventListener(ev,()=>showBefore(false));
 
 /* ---------- collection ---------- */
-$('#collB').addEventListener('click',()=>{
- $('#collG').innerHTML=STAGES.map(s=>{const p=prog[s.id];return`<div class="ent${p?'':' no'}">${p?miniSVG(s,p.layout):miniSVG(s,[])}<div>${themeOf(s.theme).name}・${p?s.title:'？？？'}</div><div style="color:var(--gold)">${p?'★'.repeat(p.stars):''}</div></div>`}).join('');
- $('#coll').classList.add('on')});
+let collTab='rec';
+function renderColl(){
+ const seenK=new Set();STAGES.forEach(st=>{if(prog[st.id])Object.values(st.key).forEach(k=>seenK.add(k))});
+ const kinds=Object.keys(KINDS),items2=SHOP.filter(x=>x.price);
+ const tabs=[['rec',`並べた記録 ${Object.keys(prog).length}/${STAGES.length}`],['parts',`パーツ ${kinds.filter(k=>seenK.has(k)).length}/${kinds.length}`],['items',`アイテム ${items2.filter(x=>owned[x.id]).length}/${items2.length}`]];
+ $('#collTabs').innerHTML=tabs.map(([k,n])=>`<button data-c="${k}" aria-pressed="${k===collTab}">${n}</button>`).join('');
+ $('#collP').textContent={rec:'完成させた配置がここに集まるよ。',parts:'ステージをクリアすると、使ったパーツが登録されるよ。',items:'ショップで交換したアイテムが並ぶよ。'}[collTab];
+ if(collTab==='rec')$('#collG').innerHTML=STAGES.map(s=>{const p=prog[s.id];return`<div class="ent${p?'':' no'}">${p?miniSVG(s,p.layout):miniSVG(s,[])}<div>${themeOf(s.theme).name}・${p?s.title:'？？？'}</div><div style="color:var(--gold)">${p?'★'.repeat(p.stars):''}</div></div>`}).join('');
+ else if(collTab==='parts')$('#collG').innerHTML=kinds.map(k=>{const ok=seenK.has(k);return`<div class="ent pt${ok?'':' no'}"><div class="pv">${kindSVG(k)}</div><div>${ok?KINDS[k].name:'？？？'}</div></div>`}).join('');
+ else $('#collG').innerHTML=items2.map(x=>{const ok=!!owned[x.id];return`<div class="ent pt${ok?'':' no'}"><div class="pv">${shopPreview(x)}</div><div>${ok?x.name:'？？？'}</div></div>`}).join('');
+}
+$('#collTabs').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){collTab=b.dataset.c;renderColl();sTick()}});
+$('#collB').addEventListener('click',()=>{renderColl();$('#coll').classList.add('on')});
+/* shop */
+let shopCat='bento',shopArm=null;
+function shopPreview(x){
+ if(x.cat==='bento'||x.cat==='sushi'){skinPeek[x.cat]=x.id;const v=miniSVG(STAGES.find(q=>q.id===(x.cat==='bento'?'b1':'s1')));skinPeek={};return v}
+ if(x.cat==='bg')return`<div class="bgsw" data-bg="${x.id}"></div>`;
+ return`<div class="fc">${face('neko',true,x.id)}</div>`;
+}
+function renderShop(){
+ $('#shopTabs').innerHTML=SHOPCAT.map(([k,n])=>`<button data-sc="${k}" aria-pressed="${k===shopCat}">${n}</button>`).join('');
+ $('#shopG').innerHTML=SHOP.filter(x=>x.cat===shopCat).map(x=>{const o=own(x.id),on=equip[x.cat]===x.id;
+  const btn=on?'<button disabled>つけてる</button>':o?`<button data-eq="${x.id}">つける</button>`:`<button data-buy="${x.id}"${coins<x.price?' disabled':''} class="${shopArm===x.id?'arm':''}">${shopArm===x.id?'もう一回で交換':`<i class="coin"></i>${x.price}`}</button>`;
+  return`<div class="ent sh${on?' on':''}"><div class="pv">${shopPreview(x)}</div><div>${x.name}</div>${btn}</div>`}).join('');
+ coinsUI();
+}
+$('#shopTabs').addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(b){shopCat=b.dataset.sc;shopArm=null;renderShop();sTick()}});
+$('#shopG').addEventListener('click',e=>{
+ const q=e.target.closest('[data-eq],[data-buy]');if(!q)return;
+ if(q.dataset.eq){const x=SHOP.find(y=>y.id===q.dataset.eq);equip[x.cat]=x.id;LS.set('equip',equip);applyBg();sTick();renderShop();return}
+ const x=SHOP.find(y=>y.id===q.dataset.buy);if(coins<x.price){sBump();return}
+ if(shopArm!==x.id){shopArm=x.id;sTick();renderShop();return}
+ coins-=x.price;LS.set('coins',coins);owned[x.id]=true;LS.set('owned',owned);equip[x.cat]=x.id;LS.set('equip',equip);shopArm=null;applyBg();
+ sStamp();toast(`「${x.name}」を手に入れた！`);renderShop();
+});
+$('#shopB').addEventListener('click',()=>{audio();sTick();shopArm=null;renderShop();$('#shop').classList.add('on')});
+$('#shopX').addEventListener('click',()=>{$('#shop').classList.remove('on');renderSelect()});
 $('#collX').addEventListener('click',()=>$('#coll').classList.remove('on'));
 
 /* ---------- sound ---------- */
@@ -1000,7 +1124,7 @@ document.addEventListener('touchmove',e=>{if(drag&&e.cancelable)e.preventDefault
 document.addEventListener('gesturestart',e=>e.preventDefault());
 sndUI();renderTitle();
 /* ---------- always run the newest version ---------- */
-const BUILD='20261212083718';let pendingUpdate=false;
+const BUILD='20261212100925';let pendingUpdate=false;
 function goNewest(){location.replace(location.pathname+'?v='+Date.now())}
 async function checkUpdate(){
  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
@@ -1019,6 +1143,7 @@ intro.addEventListener('click',()=>{audio();endIntro()});
 iv.addEventListener('ended',()=>setTimeout(endIntro,200));
 iv.addEventListener('error',endIntro);
 setTimeout(endIntro,7000);
+applyBg();
 }
 </script>
 </body>
