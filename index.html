@@ -24,7 +24,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:16px;min
 button:focus-visible,textarea:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
 button:disabled{opacity:.45}
-.scr{display:none;max-width:640px;margin:0 auto;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+.scr{display:none;max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) max(10px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 10px) max(10px,env(safe-area-inset-left))}
 .scr.on{display:block}
 .pill{display:inline-flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;padding:4px 12px;font-weight:900;box-shadow:0 2px 0 var(--line);font-size:14px;white-space:nowrap}
 .coin{display:inline-block;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe58a,#f5b62e 60%,#d9921a);box-shadow:inset 0 0 0 2px #e8a520;flex:none}
@@ -77,9 +77,11 @@ button:disabled{opacity:.45}
 .lv{display:inline-block;font-size:12px;border-radius:999px;padding:0 8px;margin-right:6px;color:#fff}
 .lv0{background:#7cc58f}.lv1{background:#f2a74a}.lv2{background:#e8657d}
 /* game */
-#game{padding-top:max(6px,env(safe-area-inset-top))}
-.top{display:flex;align-items:center;gap:6px}
-.top button{min-height:40px;padding:0 10px;border-radius:14px}
+#game{padding-top:calc(env(safe-area-inset-top) + 14px);flex-direction:column;min-height:100vh;min-height:100dvh}
+#game.on{display:flex}
+#game #wrap{flex:1;display:flex;align-items:center;justify-content:center}
+.top{display:flex;align-items:center;gap:8px;min-height:48px}
+.top button{min-height:46px;min-width:46px;padding:0 12px;border-radius:16px;font-size:18px}
 .prog{flex:1;height:14px;border-radius:999px;background:#f3e4da;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
 .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffb36b,#ff7f9e);border-radius:999px;transition:width .3s}
 .order{display:grid;grid-template-columns:58px 1fr;gap:8px;align-items:center;background:var(--card);border-radius:18px;padding:6px 10px;margin:6px 0;box-shadow:0 3px 0 var(--line)}
@@ -127,7 +129,7 @@ button:disabled{opacity:.45}
 .spark{position:absolute;z-index:9003;pointer-events:none;color:#ffd84d;font-size:22px;text-shadow:0 0 6px #fff;animation:spark 1s ease-out forwards}
 @keyframes spark{0%{transform:scale(0) rotate(0);opacity:1}60%{opacity:1}100%{transform:scale(1.3) rotate(90deg) translateY(-14px);opacity:0}}
 .ctrl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px}
-.ctrl button{min-height:46px;font-size:13px;line-height:1.1;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px}
+.ctrl button{min-height:56px;font-size:13px;line-height:1.1;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px}
 .ctrl button span{font-size:18px;line-height:1}
 #hintN{font-size:10px;color:var(--soft)}
 #doneB{margin-top:8px;min-height:54px}
@@ -583,7 +585,7 @@ function pack(s,apply){
 }
 function layout(first){
  if(!S)return;
- const g=$('#game'),used=g.offsetHeight-$('#wrap').offsetHeight;
+ const g=$('#game'),used=[...g.children].filter(e=>e.id!=='wrap').reduce((a,e)=>a+e.offsetHeight,0)+parseFloat(getComputedStyle(g).paddingTop)+parseFloat(getComputedStyle(g).paddingBottom)+24;
  const availW=Math.min($('#wrap').clientWidth,640),availH=Math.max(260,window.innerHeight-used-4);
  const boardH=PD.H+1;let Cw=availW/Wc;
  const room=availH/Cw-boardH-.15;ts=.72;
